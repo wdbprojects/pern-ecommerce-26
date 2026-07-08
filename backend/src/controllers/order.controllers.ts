@@ -1,7 +1,14 @@
 import { NextFunction, Request, Response } from "express";
 import { getEnv } from "../config/env";
 import { getCurrentSession } from "../lib/session";
-import { order, orderItems, product, user, UserRole } from "../drizzle/schema";
+import {
+  // order as ordersTable,
+  order,
+  orderItems,
+  product,
+  user,
+  UserRole,
+} from "../drizzle/schema";
 import { isStaff } from "../lib/roles";
 import { db } from "../drizzle/db";
 import { asc, desc, eq, inArray } from "drizzle-orm";
@@ -111,7 +118,7 @@ export const getSingleOrder = async (
       })
       .from(orderItems)
       .innerJoin(product, eq(orderItems.productId, product.id))
-      .where(eq(orderItems.orderId, order.id));
+      .where(eq(orderItems.orderId, singleOrder.id));
     res.status(200).json({ singleOrder: singleOrder, items: items });
   } catch (error) {
     next(error);
@@ -218,7 +225,7 @@ export const createVideoInvite = async (
       id: staffStreamUserId,
       name: streamChatDisplayName(userData.role, userData.name, userData.email),
     });
-    const channelId = `order-${order.id}`;
+    const channelId = `order-${orderDetails.id}`;
     const channel = server.channel("messaging", channelId, {
       name: `Support - order ${orderDetails.id.slice(0, 8)}`,
       created_by_id: customerSid,

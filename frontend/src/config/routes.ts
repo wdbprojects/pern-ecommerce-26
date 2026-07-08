@@ -16,6 +16,6 @@ export const routes = {
   cart: "/cart",
   orders: "/orders",
   orderItem: (id: string) => {
-    return `/order/${id}`;
+    return `/orders/${id}`;
   },
 };

@@ -53,6 +53,26 @@ export interface IOrder {
   createdAt: string;
 }
 
+export interface IOrderItem {
+  id: string;
+  product: IProducts;
+  quantity: number;
+  unitPriceCents: number;
+}
+export interface IOrderSum {
+  items: IOrderItem;
+  singleOrder: {
+    id: string;
+    polarCheckoutId: string;
+    polarOrderId: string;
+    status: string;
+    totalCents: number;
+    updatedAt: Date;
+    createdAt: Date;
+    userId: string;
+  };
+}
+
 export interface IOrderPreview {
   imageUrl: string;
   name: string;
