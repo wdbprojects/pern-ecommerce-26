@@ -8,14 +8,14 @@
 import { NextFunction, Request, Response } from "express";
 
 export const errorHandlerMiddleware = (
-	err: Error,
-	req: Request,
-	res: Response,
-	next: NextFunction,
+  err: Error,
+  req: Request,
+  res: Response,
+  next: NextFunction,
 ) => {
-	console.log(err);
+  console.log(err);
 
-	return res
-		.status(500)
-		.json({ message: "Something went wrong, please try again" });
+  return res
+    .status(500)
+    .json({ message: "Something went wrong, please try again!!" });
 };

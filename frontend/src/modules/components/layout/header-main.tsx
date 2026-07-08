@@ -65,9 +65,7 @@ const HeaderMain = () => {
               </span>
             </div>
           )}
-          <Button variant="destructive" size="sm" onClick={() => {}}>
-            Reset Products
-          </Button>
+
           {data?.session && data?.user?.role === "admin" && (
             <Button
               size="sm"
@@ -78,10 +76,10 @@ const HeaderMain = () => {
               <span>Admin</span>
             </Button>
           )}
-          <Link
+          {/* <Link
             href={routes.dashboard}
             className={cn(
-              "flex items-center justify-center gap-2",
+              "hidden items-center justify-center gap-2 lg:flex",
               buttonVariants({
                 variant: "outline",
                 size: "sm",
@@ -90,7 +88,7 @@ const HeaderMain = () => {
           >
             <Gauge className="size-3.5" />
             <span>Dashboard</span>
-          </Link>
+          </Link> */}
 
           <Button
             size="sm"
