@@ -21,6 +21,7 @@ export const createStreamToken = async (
     }
 
     const server = getStreamChatServer(ENV);
+
     const user = session?.user;
 
     const name = streamChatDisplayName(
@@ -35,7 +36,7 @@ export const createStreamToken = async (
 
     const token = server.createToken(sid);
 
-    res.json({ token: token, apiKey: ENV.STREAM_API_KEY, userId: sid });
+    res.json({ token: token, apiKey: ENV.STREAM_API_KEY, name: name, userId: sid });
   } catch (error) {
     next(error);
   }

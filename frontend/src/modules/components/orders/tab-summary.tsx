@@ -20,7 +20,6 @@ const TabSummary = ({
   order: IOrderSum;
   items: IOrderItem[];
 }) => {
-  console.log(order);
 
   return (
     <Card>

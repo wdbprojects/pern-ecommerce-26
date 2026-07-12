@@ -34,7 +34,9 @@ const OrderDetailsPage = ({ orderId }: { orderId: string }) => {
       {/* SECOND PART - TABS */}
       <div>
         <div className="border-muted flex items-center gap-2 border-b pb-3">
-          <HeadphonesIcon className="text-primary size-5" aria-hidden />
+          <div className="bg-primary/20 flex items-center justify-center rounded-md p-1.5 shadow-md">
+            <HeadphonesIcon className="text-primary size-5" aria-hidden />
+          </div>
           <h2 className="text-foreground text-sm font-semibold tracking-wide uppercase">
             Customer Support
           </h2>
@@ -83,7 +85,11 @@ const OrderDetailsPage = ({ orderId }: { orderId: string }) => {
             <TabSummary order={order} items={items} />
           </TabsContent>
           <TabsContent value="chat">
-            {!paid ? <TabChatUnpaid /> : <TabChat />}
+            {!paid ? (
+              <TabChatUnpaid />
+            ) : (
+              <TabChat paid={paid} orderId={orderId} />
+            )}
           </TabsContent>
         </Tabs>
       </div>
