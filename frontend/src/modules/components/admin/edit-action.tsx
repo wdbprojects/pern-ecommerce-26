@@ -10,8 +10,7 @@ import { routes } from "@/config/routes";
 import { cn } from "@/lib/utils";
 
 const EditAction = ({ product }: { product: IAdminProduct }) => {
-  const { modalOpen, setModalOpen, setEditing, saveMutation, categories } =
-    useAdminProduct();
+  const { modalOpen, setModalOpen, setEditing, categories } = useAdminProduct();
 
   return (
     <div className="flex items-center justify-center">

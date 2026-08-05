@@ -87,6 +87,13 @@ export type TBody = {
   }[];
 };
 
+export interface ICheckoutRequest {
+  items: {
+    productId: string;
+    quantity: number;
+  }[];
+}
+
 export interface ICreateProduct {
   name: string;
   category: string;

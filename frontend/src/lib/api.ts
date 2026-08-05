@@ -1,17 +1,18 @@
-import { ICreateProduct } from "@/config/types";
+import { ICheckoutRequest, ICreateProduct } from "@/config/types";
 
 const base = process.env.NEXT_PUBLIC_API_URL;
 
 // API FETCH
-
-export const apiFetch = async (
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const apiFetch = async <T = any>(
   path: string,
   opts: {
     method?: string;
-    body?: ICreateProduct;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    body?: ICreateProduct | ICheckoutRequest | Record<string, any>;
     headers?: Record<string, string>;
   },
-) => {
+): Promise<T> => {
   const { method = "GET", body } = opts;
 
   try {
