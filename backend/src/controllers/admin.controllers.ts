@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import ImageKit from "@imagekit/nodejs";
 import { orderItems, product } from "../drizzle/schema";
 import { count, desc, eq } from "drizzle-orm";
 import { db } from "../drizzle/db";
@@ -8,7 +9,6 @@ import {
 } from "../config/type-schemas";
 import { buildProductUpdateSet, deleteImageKitAsset } from "../lib/utils";
 import { getEnv } from "../config/env";
-import ImageKit from "@imagekit/nodejs";
 
 const ENV = getEnv();
 
@@ -30,6 +30,9 @@ export const getImageKitAuth = (
     next(error);
   }
 };
+
+/* UPLOAD IMAGE TO IMAGEKIT (AVOID CORS) */
+// export const uploadImageToImageKit = async () => {};
 
 /* LIST ALL PRODUCTS */
 export const listAdminProducts = async (
@@ -145,8 +148,82 @@ export const deleteAdminProduct = async (
     }
     await deleteImageKitAsset(ENV, existing.imageKitFileId);
     await db.delete(product).where(eq(product.id, id));
-    res.status(204).end();
+    res
+      .status(200)
+      .json({ success: true, message: "Product deleted successfully" });
   } catch (error) {
     next(error);
+  }
+};
+
+/* DELETE IMAGES */
+export const deleteProductImage = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const id = req.params.id as string;
+    // get the product to check if it exists and get the fileId
+    const [existing] = await db
+      .select({
+        id: product.id,
+        imageKitFileId: product.imageKitFileId,
+        imageUrl: product.imageUrl,
+      })
+      .from(product)
+      .where(eq(product.id, id))
+      .limit(1);
+
+    if (!existing) {
+      res.status(404).json({ error: "Product not found" });
+      return;
+    }
+
+    // check if there's actually an image to delete
+    if (!existing.imageKitFileId) {
+      res.status(400).json({
+        error: "This product doesn't have an associated image to delete",
+      });
+      return;
+    }
+
+    // delete the image from imagejkit
+    await deleteImageKitAsset(ENV, existing.imageKitFileId);
+
+    // Update the product to remove image references
+    await db
+      .update(product)
+      .set({ imageUrl: null, imageKitFileId: null })
+      .where(eq(product.id, id));
+
+    // update the product record to remove the image references
+    res.status(200).json({
+      success: true,
+      message: "Image deleted successfully from ImageKit",
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/* GET PRODUCT BY ID */
+export const getProductById = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const [row] = await db
+      .select()
+      .from(product)
+      .where(eq(product.id, req.params.id as string))
+      .limit(1);
+    if (!row) {
+      return res.status(404).json({ error: "Not found" });
+    }
+    res.json({ product: row });
+  } catch (event) {
+    next(event);
   }
 };

@@ -20,6 +20,7 @@ export const buildProductUpdateSet = (
   if (body.imageKitFileId !== undefined)
     data.imageKitFileId =
       body.imageKitFileId === "" ? null : body.imageKitFileId;
+  if (body.active !== undefined) data.active = body.active;
 
   return data;
 };

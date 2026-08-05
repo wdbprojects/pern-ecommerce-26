@@ -5,7 +5,7 @@ export const productCreateSchema = z.object({
   slug: z.string().min(1),
   name: z.string().min(1),
   category: z.string().min(1).default("General"),
-  description: z.string().default(""),
+  description: z.string(),
   priceCents: z.number().int().positive(),
   currency: z.string().min(1).default("usd"),
   imageUrl: z
@@ -15,7 +15,7 @@ export const productCreateSchema = z.object({
   imageKitFileId: z
     .union([z.string().min(1), z.literal(""), z.null()])
     .optional(),
-  active: z.boolean().default(true),
+  active: z.boolean(),
 });
 
 export const productUpdateSchema = productCreateSchema.partial();

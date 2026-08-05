@@ -87,6 +87,30 @@ export type TBody = {
   }[];
 };
 
+export interface ICreateProduct {
+  name: string;
+  category: string;
+  slug: string;
+  description: string;
+  priceCents: number;
+  currency: string;
+  imageUrl?: string | undefined;
+  imageKitFileId?: string | undefined;
+  active: boolean;
+}
+export interface IUpdateProduct {
+  id?: string;
+  name?: string;
+  category?: string;
+  slug?: string;
+  description?: string;
+  priceCents?: number;
+  currency?: string;
+  imageUrl?: string;
+  imageKitFileId?: string;
+  active?: boolean;
+}
+
 export interface ICartItem {
   productId: string;
   quantity: number;
@@ -105,4 +129,18 @@ export interface ICartItemProps {
   subtotal: number;
   checkout: () => void;
   checkoutLoading: boolean;
+}
+
+export interface IAdminProduct {
+  active: boolean;
+  category: string;
+  createdAt: Date;
+  currency: string;
+  description: string;
+  id: string;
+  imageKitFileId: string | null;
+  imageUrl: string;
+  name: string;
+  priceCents: number;
+  slug: string;
 }
