@@ -72,14 +72,16 @@ const HeaderDashboard = () => {
         {/* // AUTH & BUTTONS */}
         <div className="flex shrink-0 items-center gap-4 p-1">
           {data?.session && data?.user?.role === "admin" && (
-            <Button
-              size="sm"
-              variant="secondary"
-              className="flex items-center justify-center gap-2"
+            <Link
+              href={routes.admin}
+              className={cn(
+                buttonVariants({ size: "sm", variant: "secondary" }),
+                "flex items-center justify-center gap-2",
+              )}
             >
               <Lock className="size-3.5" />
               <span>Admin</span>
-            </Button>
+            </Link>
           )}
           <Button
             size="sm"
@@ -90,17 +92,19 @@ const HeaderDashboard = () => {
             <span>Shop</span>
           </Button>
 
-          <Button
-            size="sm"
-            variant="outline"
-            className="flex items-center justify-center gap-2"
+          <Link
+            className={cn(
+              "flex items-center justify-center gap-2",
+              buttonVariants({ size: "sm", variant: "outline" }),
+            )}
+            href={routes.orders}
           >
             <Package className="size-3.5" />
             <span>Orders</span>
-          </Button>
+          </Link>
 
           <Link
-            href={routes.admin}
+            href={routes.cart}
             className={cn(
               `indicator relative flex cursor-pointer items-center justify-between gap-2 rounded-md`,
               buttonVariants({

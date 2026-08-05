@@ -67,14 +67,16 @@ const HeaderMain = () => {
           )}
 
           {data?.session && data?.user?.role === "admin" && (
-            <Button
-              size="sm"
-              variant="secondary"
-              className="flex items-center justify-center gap-2"
+            <Link
+              href={routes.admin}
+              className={cn(
+                buttonVariants({ size: "sm", variant: "secondary" }),
+                "flex items-center justify-center gap-2",
+              )}
             >
               <Lock className="size-3.5" />
               <span>Admin</span>
-            </Button>
+            </Link>
           )}
           {/* <Link
             href={routes.dashboard}

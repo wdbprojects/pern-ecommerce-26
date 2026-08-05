@@ -6,7 +6,6 @@ const ProductDetailsPageMain = async ({
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
-  console.log(slug);
 
   return <ProductDetailsPage slug={slug} />;
 };

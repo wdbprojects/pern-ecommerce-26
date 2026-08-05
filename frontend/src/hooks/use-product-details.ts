@@ -20,3 +20,12 @@ export const useProductDetails = (slug: string) => {
     productDetailsError: productDetailsError,
   };
 };
+
+export const useProductDetailsId = (id: string) => {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["product", id],
+    queryFn: () => apiFetch(`/api/admin/products/${id}`, { method: "GET" }),
+    enabled: Boolean(id),
+  });
+  return { product: data?.product ?? null, isLoading: isLoading, error: error };
+};

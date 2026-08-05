@@ -51,9 +51,9 @@ const CatalogProductCard = ({ product }: { product: IProducts }) => {
         </Link>
       </div>
       <div className="flex h-full flex-col items-center justify-between">
-        <div>
-          <CardHeader className="mb-0 p-0 pb-0">
-            <CardTitle className="px-2">
+        <div className="w-full">
+          <CardHeader className="mb-0 w-full p-0 px-2 pb-0">
+            <CardTitle className="px-0">
               <Link
                 href={routes.productDetails(product.slug)}
                 className="hover:text-primary line-clamp-2 text-base font-light transition-all"

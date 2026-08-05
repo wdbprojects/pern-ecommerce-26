@@ -4,6 +4,11 @@ export const routes = {
   /* DASHBOARD */
   dashboard: "/dashboard",
   admin: "/dashboard/admin",
+  createProduct: "/dashboard/admin/create-product",
+  editProduct: (id: string) => {
+    return `/dashboard/admin/edit-product/${id}`;
+  },
+
   /* AUTH */
   login: "/auth/login",
   register: "/auth/register",

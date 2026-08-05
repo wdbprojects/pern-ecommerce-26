@@ -1,4 +1,4 @@
-import { TBody } from "@/config/types";
+import { ICreateProduct } from "@/config/types";
 
 const base = process.env.NEXT_PUBLIC_API_URL;
 
@@ -8,7 +8,7 @@ export const apiFetch = async (
   path: string,
   opts: {
     method?: string;
-    body?: TBody;
+    body?: ICreateProduct;
     headers?: Record<string, string>;
   },
 ) => {

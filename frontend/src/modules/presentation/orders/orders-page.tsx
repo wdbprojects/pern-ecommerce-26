@@ -44,7 +44,7 @@ const OrdersPage = () => {
         <p className="text-muted-foreground mt-4">
           No orders yet.{" "}
           <Link
-            href={routes.catalog}
+            href={routes.home}
             className={cn(buttonVariants({ size: "sm", variant: "link" }))}
           >
             Browse the shop
