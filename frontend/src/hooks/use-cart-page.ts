@@ -56,7 +56,8 @@ export const useCartPage = () => {
       };
       const response = await apiFetch("/api/checkout", {
         method: "POST",
-        body: body,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        body: body as any,
       });
       if (response?.checkoutUrl) {
         router.push(response?.checkoutUrl);
