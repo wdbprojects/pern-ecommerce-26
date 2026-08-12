@@ -49,3 +49,38 @@ export const uploadTestSchema = z.object({
   active: z.boolean(),
 });
 export type UploadTestSchemaType = z.infer<typeof uploadTestSchema>;
+
+export const productCreateSchema = z.object({
+  id: z.string(),
+  name: z.string().min(1, { message: "Name is a required field" }),
+  slug: z.string().min(1, { message: "Slug is a required field" }),
+  category: z.string().min(1, { message: "Category is a required field" }),
+  description: z.string(),
+  priceCents: z
+    .number()
+    .min(1, { message: "Price must be at least 1 cent" })
+    .optional()
+    .refine((val) => val === undefined || val > 0, {
+      message: "price must be greater than 0",
+    }),
+  currency: z.string().min(1, { message: "Currency is a required field" }),
+  imageFile: z
+    .instanceof(File)
+    .refine((file) => {
+      return (file.size <= 5 * 1024 * 1024, "File must be less than 5MB");
+    })
+    .refine((file) => {
+      return ["image/jpeg", "image/png", "image/jpg"].includes(file.type);
+    })
+    .optional(),
+  imageUrl: z
+    .union([z.string().url(), z.literal("")])
+    .optional()
+    .nullable(),
+  imageKitFileId: z.union([z.string(), z.literal(""), z.null()]).optional(),
+  active: z.boolean().optional(),
+});
+export type ProductCreateType = z.infer<typeof productCreateSchema>;
+
+export const productPatch = productCreateSchema.partial();
+export type ProductPatchType = z.infer<typeof productPatch>;

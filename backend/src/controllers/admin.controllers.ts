@@ -207,6 +207,35 @@ export const deleteProductImage = async (
   }
 };
 
+/* DELETE IMAGES FROM IMAGEKIT ONLY */
+export const deleteProductImageUpload = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const imageKitFileId = req.params.id as string;
+
+    // check if there's actually an image to delete
+    if (!imageKitFileId) {
+      res.status(400).json({
+        error: "There is no image in ImageKit with that ID",
+      });
+      return;
+    }
+
+    // delete the image from imagejkit
+    await deleteImageKitAsset(ENV, imageKitFileId);
+
+    res.status(200).json({
+      success: true,
+      message: "Image deleted successfully from ImageKit",
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 /* GET PRODUCT BY ID */
 export const getProductById = async (
   req: Request,
