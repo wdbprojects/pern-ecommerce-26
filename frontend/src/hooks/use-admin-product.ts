@@ -119,6 +119,37 @@ export const useAdminProduct = () => {
     },
   });
 
+  /* DELETE IMAGE FROM IMAGEKIT (ONLY) */
+  const deleteUploadMutation = useMutation({
+    mutationFn: async ({ imageKitFileId }: { imageKitFileId: string }) => {
+      try {
+        const response = await apiFetch(
+          `/api/admin/products/${imageKitFileId}/imageUpload`,
+          {
+            method: "DELETE",
+          },
+        );
+        return response;
+      } catch (error) {
+        if (error instanceof SyntaxError && error.message.includes("JSON")) {
+          return { success: true };
+        }
+        throw error;
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "products"] });
+      queryClient.invalidateQueries({ queryKey: ["products"] });
+      queryClient.invalidateQueries({ queryKey: ["product-categories"] });
+      toast.success("Image Deleted successfully from ImageKit.... onSuccess!!");
+    },
+    onError: (err) => {
+      // toast.error(err instanceof Error ? err.message : "Delete failed");
+      console.log(err);
+      toast.error("Delete failed.... onError!!");
+    },
+  });
+
   /* GET CATEGORIES */
   const { data: categoriesData, isLoading: loadingCategories } = useQuery({
     queryKey: ["product-categories"],
@@ -138,5 +169,6 @@ export const useAdminProduct = () => {
     deleteMutation: deleteMutation,
     deleteImageMutation: deleteImageMutation,
     categories: categories,
+    deleteUploadMutation: deleteUploadMutation,
   };
 };

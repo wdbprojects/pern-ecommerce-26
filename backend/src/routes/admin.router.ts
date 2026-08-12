@@ -3,6 +3,7 @@ import {
   createAdminProduct,
   deleteAdminProduct,
   deleteProductImage,
+  deleteProductImageUpload,
   getImageKitAuth,
   getProductById,
   listAdminProducts,
@@ -18,6 +19,7 @@ router.patch("/products/:id", updateAdminProduct);
 router.put("/products/:id", updateAdminProduct);
 router.delete("/products/:id", deleteAdminProduct);
 router.delete("/products/:id/image", deleteProductImage);
+router.delete("/products/:id/imageUpload", deleteProductImageUpload);
 router.get("/products/:id", getProductById);
 
 export default router;
